@@ -1,0 +1,3 @@
+1.21.1 NeoForge mod that allows dragons from Book of Dragons, Saint's Dragons and BetterCombat swings to hit entities on sable/aeronautics/AMBUSH contraptions with AzureLib present.
+This mod was initially made for use in my private modpack, there is an existing mod made by Tiyun Sol that fixes BetterCombat swings with sable but it didn't work on my modlist so I made my own version (either because of AzureLib which uses TargetFinderMixin or Dedicated Server shenanigans), 
+the mod from Tiyun Sol was used during development to find why it didn't work, I used a different design for my version to avoid using his code, I also went ahead and tried to fix the same issue with Book of Dragons and Saint's Dragons.
