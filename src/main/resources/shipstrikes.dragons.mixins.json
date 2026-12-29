@@ -1,0 +1,25 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "dev.shipstrikes.mixin",
+  "plugin": "dev.shipstrikes.ShipStrikesMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "common.ProjectileUtilMixin",
+    "fauna.CombatReachMixin",
+    "fauna.OmniMeleeAttackHandlerMixin",
+    "fauna.RayCastMixin",
+    "fauna.RayStrikeMixin",
+    "fauna.MindPartMixin",
+    "fauna.OmniAttackHandlerMixin",
+    "fauna.RideModuleMixin",
+    "fauna.AttackProjectileEntityMixin",
+    "playabledragons.PossessionMixin",
+    "saintsdragons.DragonAttackMixin"
+  ],
+  "client": [
+    "fauna.RideCameraMixin",
+    "bookofdragons.RiderHudMixin"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}

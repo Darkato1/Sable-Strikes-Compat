@@ -1,0 +1,39 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.151'
+}
+
+group = 'dev.shipstrikes'
+version = mod_version
+base { archivesName = 'ship-strikes-neoforge-1.21.1' }
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://maven.neoforged.net/releases' }
+}
+
+neoForge { version = neo_version }
+
+dependencies {
+    // Compile-only references; the real mods are present at runtime in the pack.
+    compileOnly files('libs/sable.jar', 'libs/sable-companion.jar')
+    compileOnly files('libs/bettercombat.jar', 'libs/faunaengine.jar', 'libs/playabledragons.jar')
+    compileOnly 'io.github.llamalad7:mixinextras-common:0.4.1'
+
+    // The geometry is plain JOML; its tests do not need the game.
+    testImplementation 'org.joml:joml:1.10.5'
+    testImplementation platform('org.junit:junit-bom:5.10.2')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test { useJUnitPlatform() }
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+processResources {
+    inputs.property 'mod_version', mod_version
+    filesMatching('META-INF/neoforge.mods.toml') { expand(mod_version: mod_version) }
+}
